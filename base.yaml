@@ -1,0 +1,49 @@
+# configs/base.yaml
+# Shared hyperparameters for all methods.
+# Method-specific configs inherit and override these values.
+
+# ── Data ────────────────────────────────────────────────
+data:
+  dataset: chestxray14
+  data_dir: data/chestxray14
+  image_size: 224
+  num_workers: 4
+
+# ── Model ───────────────────────────────────────────────
+num_classes: 14
+pretrained: true
+
+# Class weights to address heavy label imbalance in ChestX-ray14
+# Computed from training set: pos_weight[c] = (N - N_c) / N_c
+pos_weight:
+  - 17.8   # Atelectasis
+  - 27.7   # Cardiomegaly
+  - 11.3   # Effusion
+  - 67.5   # Infiltration (rare)
+  - 13.3   # Mass
+  - 9.5    # Nodule
+  - 32.4   # Pneumonia
+  - 25.1   # Pneumothorax
+  - 59.2   # Consolidation
+  - 65.0   # Edema
+  - 87.3   # Emphysema
+  - 88.1   # Fibrosis
+  - 120.4  # Pleural Thickening
+  - 101.7  # Hernia
+
+# ── Training ────────────────────────────────────────────
+epochs: 50
+batch_size: 32
+lr: 0.0001
+lr_min: 0.000001
+weight_decay: 0.00001
+grad_clip: 1.0
+
+# ── Evaluation ──────────────────────────────────────────
+eval_every: 5          # Validate every N epochs
+save_best_metric: auc
+n_bins: 15             # ECE calibration bins
+
+# ── Logging ─────────────────────────────────────────────
+log_dir: experiments/logs
+checkpoint_dir: experiments/checkpoints
